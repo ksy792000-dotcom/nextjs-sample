@@ -5,7 +5,7 @@ pipeline {
         stage('Build') {
             agent {
                 docker{
-                    image 'node:26-alpin'
+                    image 'mcr.microsoft.com/playwright:v1.65.2-noble'
                     reuseNode true
                 }
             }
@@ -24,7 +24,21 @@ pipeline {
         stage('Test') {
             steps {
                 echo 'Test stage'
+                sh '''
+                    test -f build/index.html
+                    npm test
+                '''
             }
         }
+
+        stage('E2E'{
+            steps {
+                sh '''
+                    npm install -g serve
+                    serve -s build
+                    npx playwright test
+                '''
+            }
+        })
     }
 }
