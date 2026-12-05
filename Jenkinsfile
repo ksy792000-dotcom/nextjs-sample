@@ -1,31 +1,33 @@
 pipeline {
-    agent any
+    agent {
+        docker {
+            image 'mcr.microsoft.com/playwright:v1.65.2-noble'
+            args '--ipc=host --init'
+        }
+    }
+
+    environment {
+        CI = 'true'
+        NEXT_TELEMETRY_DISABLED = '1'
+    }
 
     stages {
         stage('Build') {
-            agent {
-                docker{
-                    image 'mcr.microsoft.com/playwright:v1.65.2-noble'
-                    reuseNode true
-                }
-            }
             steps {
                 sh '''
-                    ls -al
                     node --version
                     npm --version
                     npm ci
                     npm run build
-                    ls -al
                 '''
             }
         }
 
         stage('Test') {
             steps {
-                echo 'Test stage'
                 sh '''
-                    test -f build/index.html
+                    test -f .next/BUILD_ID
+                    npm run lint
                     npm test
                 '''
             }
@@ -33,11 +35,12 @@ pipeline {
 
         stage('E2E') {
             steps {
-                sh '''
-                    npm install -g serve
-                    serve -s build
-                    npx playwright test
-                '''
+                sh 'npm run test:e2e'
+            }
+            post {
+                always {
+                    archiveArtifacts artifacts: 'playwright-report/**, test-results/**', allowEmptyArchive: true
+                }
             }
         }
     }
