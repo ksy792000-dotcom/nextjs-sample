@@ -31,7 +31,7 @@ pipeline {
             }
         }
 
-        stage('E2E'{
+        stage('E2E') {
             steps {
                 sh '''
                     npm install -g serve
@@ -39,6 +39,6 @@ pipeline {
                     npx playwright test
                 '''
             }
-        })
+        }
     }
 }
