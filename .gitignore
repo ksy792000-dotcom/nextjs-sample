@@ -13,7 +13,9 @@
 # testing
 /coverage
 /playwright-report/
+/playwright-report-finally/
 /test-results/
+/test-results-finally/
 /blob-report/
 /playwright/.cache/
 

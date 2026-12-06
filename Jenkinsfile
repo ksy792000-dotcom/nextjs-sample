@@ -58,5 +58,21 @@ pipeline {
                 '''
             }
         }
+
+        stage('Prod E2E') {
+            environment {
+                CI_ENVIRONMENT_URL = 'https://6b15056c1f466ea2d5ffca25--capable-bunny-3df13a.netlify.app'
+                PLAYWRIGHT_HTML_OUTPUT_DIR = 'playwright-report-finally'
+                PLAYWRIGHT_OUTPUT_DIR = 'test-results-finally'
+            }
+            steps {
+                sh 'yarn test:e2e'
+            }
+            post {
+                always {
+                    archiveArtifacts artifacts: 'playwright-report-finally/**, test-results-finally/**', allowEmptyArchive: true
+                }
+            }
+        }
     }
 }
