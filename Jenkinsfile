@@ -9,6 +9,8 @@ pipeline {
     environment {
         CI = 'true'
         NEXT_TELEMETRY_DISABLED = '1'
+        NETLIFY_SITE_ID = '9c5c4207-2fa0-4a7d-b1e7-fb618732ba0d'
+        NETLIFY_AUTH_TOKEN = credentials('netlify_token')
     }
 
     stages {
@@ -50,6 +52,8 @@ pipeline {
                     npm install --prefix /tmp/netlify-cli --cache /tmp/.npm-cache --no-save netlify-cli@27.23.0
                     export PATH="/tmp/netlify-cli/node_modules/.bin:$PATH"
                     netlify --version
+                    echo "Project Deploy.. Id:$NETLIFY_SITE_ID"
+                    netlify status
                 '''
             }
         }
