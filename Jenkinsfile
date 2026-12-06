@@ -16,9 +16,9 @@ pipeline {
             steps {
                 sh '''
                     node --version
-                    npm --version
-                    npm ci
-                    npm run build
+                    yarn --version
+                    yarn install --frozen-lockfile
+                    yarn build
                 '''
             }
         }
@@ -27,20 +27,29 @@ pipeline {
             steps {
                 sh '''
                     test -f .next/BUILD_ID
-                    npm run lint
-                    npm test
+                    yarn lint
+                    yarn test
                 '''
             }
         }
 
         stage('E2E') {
             steps {
-                sh 'npm run test:e2e'
+                sh 'yarn test:e2e'
             }
             post {
                 always {
                     archiveArtifacts artifacts: 'playwright-report/**, test-results/**', allowEmptyArchive: true
                 }
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                sh '''
+                    npm install -g netlify-cli@27.23.0
+                    netlify --version
+                '''
             }
         }
     }
