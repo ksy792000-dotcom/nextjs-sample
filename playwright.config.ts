@@ -20,7 +20,7 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: "yarn start",
+    command: "yarn serve out -l tcp://127.0.0.1:3000 --no-clipboard --no-port-switching",
     url: "http://127.0.0.1:3000",
     reuseExistingServer: !process.env.CI,
     timeout: 120 * 1000,
