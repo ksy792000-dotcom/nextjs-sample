@@ -54,6 +54,7 @@ pipeline {
                     netlify --version
                     echo "Project Deploy.. Id:$NETLIFY_SITE_ID"
                     netlify status
+                    netlify deploy --dir=out
                 '''
             }
         }
