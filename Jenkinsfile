@@ -47,7 +47,8 @@ pipeline {
         stage('Deploy') {
             steps {
                 sh '''
-                    npm install -g netlify-cli@27.23.0
+                    npm install --prefix /tmp/netlify-cli --cache /tmp/.npm-cache --no-save netlify-cli@27.23.0
+                    export PATH="/tmp/netlify-cli/node_modules/.bin:$PATH"
                     netlify --version
                 '''
             }
